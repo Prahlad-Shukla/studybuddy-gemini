@@ -6,14 +6,19 @@ from utils.gemini_client import generate_study_notes, analyze_image, generate_qu
 from PIL import Image
 import io
 import json
+from google import genai
 
 # Load .env locally (if present)
 load_dotenv()
-from google import genai
 
-api_key = st.secrets["GENAI_API_KEY"]
+api_key = os.getenv("GENAI_API_KEY") or st.secrets.get("GENAI_API_KEY")
+
+if not api_key:
+    st.error("API key for Google GenAI not found. Please set it in .env or Streamlit secrets.")
+    st.stop()  # stop execution
+
+# Initialize client
 client = genai.Client(api_key=api_key)
-st.set_page_config(page_title="StudyBuddy (Gemini)", layout="wide")
 
 st.title("StudyBuddy — Gemini-powered Study Helper 📚")
 
