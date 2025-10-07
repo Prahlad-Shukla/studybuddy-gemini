@@ -9,8 +9,12 @@ import json
 
 # Load .env locally (if present)
 load_dotenv()
+from google import genai
 
+api_key = st.secrets["GENAI_API_KEY"]
+client = genai.Client(api_key=api_key)
 st.set_page_config(page_title="StudyBuddy (Gemini)", layout="wide")
+
 st.title("StudyBuddy — Gemini-powered Study Helper 📚")
 
 st.sidebar.header("Settings")
