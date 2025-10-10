@@ -3,14 +3,18 @@ import os
 import json
 from google import genai
 from google.genai import types
+import streamlit as st
+
+
 
 _client = None
-
 def get_client():
     global _client
     if _client is None:
-        api_key = os.getenv("GEMINI_API_KEY")  # set in .env or platform secrets
+        api_key = os.getenv("GEMINI_API_KEY")
+        api_key = st.secrets["GENAI_API_KEY"]# set in .env or platform secrets
         _client = genai.Client(api_key=api_key)
+        client = genai.Client(api_key=api_key)
     return _client
 
 def generate_study_notes(topic: str, style: str = "concise"):
