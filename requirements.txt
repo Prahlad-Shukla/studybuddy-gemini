@@ -4,3 +4,5 @@ python-dotenv
 pillow
 pydantic
 requests
+google-genai>=0.3.0
+
