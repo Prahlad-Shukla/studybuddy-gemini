@@ -22,8 +22,8 @@ client = genai.Client(api_key=api_key)
 
 st.title("StudyBuddy — Gemini-powered Study Helper 📚")
 
-st.sidebar.header("Settings")
-st.sidebar.write("Make sure GEMINI_API_KEY is set in environment or Streamlit secrets.")
+
+
 
 # --- Topic -> Study Notes ---
 st.header("Generate Study Material")
